@@ -9,7 +9,8 @@ int fd[2];
 
 void manejadorPadre(int senal){
     read(fd[0], &contadorSenales, sizeof(int));
-    printf("\n%d El padre (%d) recibe la señal %d \n", contadorSenales+1, getpid(), senal);
+    printf("\n%d El padre (%d) recibe la señal %d \n", contadorSenales+1, getpid(), 
+    senal);
 
 }
 
@@ -25,11 +26,12 @@ int main(){
     
     switch (pidProceso){
 
+        //Si el proceso no se puede crear
         case -1:
             printf("Error al crear el proceso.");
             salida=-1;
         break;
-
+        //Entramos en el proceso hijo
         case 0:
             
 
@@ -44,7 +46,7 @@ int main(){
             }
             kill(pidPadre, SIGKILL);
         break;
-
+        //Entramos en el hijo padre
         default: 
             signal(SIGUSR1, manejadorPadre);
             while(true){
@@ -53,7 +55,7 @@ int main(){
             }
         break;
     }
-    printf("Termina proceso hijo=>%d padre=>%d.\n", getpid(), pidPadre);
+    printf("\nTermina proceso hijo=>%d padre=>%d.\n", getpid(), pidPadre);
     return salida;
 
 
